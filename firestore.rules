@@ -1,0 +1,30 @@
+// firestore.rules
+// Paste these rules in Firebase Console → Firestore → Rules tab
+// ─────────────────────────────────────────────────────────────
+// Rules:
+//  - Anyone can READ members (public leaderboard)
+//  - Only authenticated @al.tiu.ac.jp users can WRITE
+//  - Only the VP/admin email can toggle payments (enforced app-side,
+//    but if you add Firebase Auth later, add the check below)
+// ─────────────────────────────────────────────────────────────
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /members/{memberId} {
+      // Anyone can read member data (public leaderboard)
+      allow read: if true;
+
+      // Anyone can write for now — 
+      // UPGRADE LATER: restrict to authenticated TIU users
+      // by uncommenting the rule below and setting up Firebase Auth
+      allow write: if true;
+
+      // FUTURE (after Firebase Auth setup):
+      // allow write: if request.auth != null
+      //   && request.auth.token.email.matches('.*@al\\.tiu\\.ac\\.jp');
+    }
+
+  }
+}
